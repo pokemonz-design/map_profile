@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+.investigation-widget {
+  width: 100%;
+  max-width: 757px;
+  height: 620px;
+  margin: 0 auto;
+  border: 1px solid #d5d5d5;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Шапка */
+
+.iw-header {
+  height: 58px;
+  padding: 11px 18px;
+  background: #35679f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.iw-subtitle {
+  width: 100%;
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+/* Основной блок */
+
+.iw-body {
+  height: 422px;
+  display: grid;
+  grid-template-columns: 440px 317px;
+}
+
+/* Левая панель */
+
+.profile {
+  position: relative;
+  padding: 14px 16px;
+  border-right: 1px solid #d6d6d6;
+  background: #f6f7f8;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #35679f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.name {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.role {
+  margin-top: 3px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.28;
+}
+
+.meta {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 9px;
+  font-size: 11px;
+  color: #666;
+  flex-wrap: wrap;
+}
+
+.meta span {
+  padding: 4px 6px;
+  background: #e8edf2;
+  border-radius: 3px;
+}
+
+/* История работы */
+
+.job-history {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 9px 11px;
+  margin-bottom: 9px;
+  position: relative;
+}
+
+.job-line {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.job-line strong {
+  color: #35679f;
+}
+
+/* Пост */
+
+.post {
+  position: relative;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 9px 11px;
+}
+
+.post-date {
+  margin-bottom: 5px;
+  color: #777;
+  font-size: 11px;
+}
+
+.post-text {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+/* Фразы-зацепки */
+
+.text-clue {
+  position: relative;
+  display: inline;
+  padding-right: 22px;
+  border-bottom: 2px dotted #35679f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-clue:hover,
+.text-clue.active {
+  background: #e2edf8;
+  color: #214f7e;
+}
+
+.inline-number {
+  position: absolute;
+  right: 0;
+  top: -7px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #35679f;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 19px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Фото */
+
+.photo {
+  height: 105px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #c5c5c5;
+  background: #dfe5ea;
+}
+
+.photo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Номерные точки */
+
+.clue-dot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #35679f;
+  color: #fff;
+  box-shadow: 0 2px 7px rgba(0,0,0,.25);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.clue-dot:hover,
+.clue-dot.active {
+  transform: scale(1.28);
+  background: #214c78;
+}
+
+.c1 { top: 11px; right: 11px; }
+.c2 { bottom: 8px; left: 132px; }
+
+.c5 { top: 21px; left: 43px; }
+.c6 { top: 18px; right: 43px; }
+.c7 { bottom: 12px; left: 194px; }
+
+/* Комментарии */
+
+.comments {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.comment {
+  margin-top: 4px;
+}
+
+.comment strong {
+  color: #35679f;
+}
+
+.manager-clue {
+  cursor: pointer;
+  border-bottom: 2px dotted #35679f;
+}
+
+.manager-clue:hover,
+.manager-clue.active {
+  background: #e2edf8;
+}
+
+/* Правая панель */
+
+.analysis {
+  padding: 16px 18px;
+  background: #fff;
+}
+
+.analysis-kicker {
+  margin-bottom: 7px;
+  color: #35679f;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.analysis-title {
+  margin-bottom: 14px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.analysis-block {
+  margin-bottom: 13px;
+}
+
+.analysis-label {
+  margin-bottom: 5px;
+  color: #35679f;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.analysis-text {
+  font-size: 18px;
+  line-height: 1.28;
+}
+
+.analysis-warning {
+  margin-top: 7px;
+  padding: 10px 11px;
+  background: #eef1f4;
+  border-left: 4px solid #35679f;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.analysis-warning strong {
+  color: #214f7e;
+}
+
+.hint {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  color: #777;
+  font-size: 10px;
+}
+
+/* Адаптив */
+
+@media (max-width: 680px) {
+  .investigation-widget {
+    height: auto;
+  }
+
+  .iw-header {
+    height: auto;
+  }
+
+  .iw-body {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="investigation-widget">
+
+  <div class="iw-header">
+    <div class="iw-subtitle">
+      Наводите курсор на цифры — это детали, на которые стоит обратить внимание
+    </div>
+  </div>
+
+  <div class="iw-body">
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+
+    <div class="profile">
+
+      <div class="profile-top">
+        <div class="avatar">АК</div>
+
+        <div>
+          <div class="name">Алексей К.</div>
+          <div class="role">
+            Руководитель логистики и складских операций
+          </div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span>Московская область</span>
+        <span>12 лет в логистике</span>
+        <span>Профиль обновлен 18.03.2026</span>
+      </div>
+
+      <div class="job-history">
+
+        <button class="clue-dot c1"
+                data-clue="date"
+                aria-label="Дата перехода">
+          1
+        </button>
+
+        <div class="job-line">
+          <strong>С марта 2026</strong>
+          <span>ООО «Новый вектор» — руководитель логистики</span>
+        </div>
+
+        <div class="job-line">
+          <strong>2020–2026</strong>
+          <span>ООО «Альфа» — руководитель складской логистики</span>
+        </div>
+
+        <div class="job-line">
+          <strong>Проекты</strong>
+          <span>
+            Запуск распределительного центра, новая схема отгрузок,
+            федеральные клиенты
+          </span>
+        </div>
+
+        <button class="clue-dot c2"
+                data-clue="transition"
+                aria-label="Сохранение функций">
+          2
+        </button>
+
+      </div>
+
+      <div class="post">
+
+        <div class="post-date">
+          Публикация · 25 марта 2026
+        </div>
+
+        <div class="post-text">
+          «Первую крупную отгрузку с
+          <span class="text-clue" data-clue="location">
+            новой площадки
+            <span class="inline-number">3</span>
+          </span>
+          закрыли без сбоев.
+
+          <span class="text-clue" data-clue="team">
+            Команда почти в прежнем составе
+            <span class="inline-number">4</span>
+          </span>,
+          клиенты тоже знакомые».
+        </div>
+
+        <div class="photo">
+
+          <svg viewBox="0 0 420 105" preserveAspectRatio="none">
+
+            <rect width="420" height="105" fill="#e6ebef"/>
+
+            <rect x="0" y="76" width="420" height="29"
+                  fill="#c7cfd5"/>
+
+            <rect x="16" y="27" width="145" height="49"
+                  fill="#b5c0c8"/>
+
+            <rect x="180" y="16" width="215" height="60"
+                  fill="#acb8c1"/>
+
+            <rect x="30" y="38" width="29" height="25"
+                  fill="#35679f"/>
+
+            <rect x="69" y="38" width="29" height="25"
+                  fill="#35679f"/>
+
+            <rect x="108" y="38" width="29" height="25"
+                  fill="#35679f"/>
+
+            <rect x="210" y="33" width="120" height="23"
+                  fill="#dbe2e7"/>
+
+            <rect x="221" y="40" width="95" height="6"
+                  fill="#35679f"/>
+
+            <rect x="267" y="61" width="68" height="14"
+                  fill="#7e8b94"/>
+
+            <circle cx="278" cy="78" r="5" fill="#333"/>
+            <circle cx="324" cy="78" r="5" fill="#333"/>
+
+            <text x="210"
+                  y="25"
+                  font-size="10"
+                  font-family="Arial"
+                  fill="#333">
+              Производственная площадка
+            </text>
+
+          </svg>
+
+          <button class="clue-dot c5"
+                  data-clue="equipment"
+                  aria-label="Оборудование">
+            5
+          </button>
+
+          <button class="clue-dot c6"
+                  data-clue="photo-location"
+                  aria-label="Производственная площадка">
+            6
+          </button>
+
+          <button class="clue-dot c7"
+                  data-clue="logistics"
+                  aria-label="Логистика">
+            7
+          </button>
+
+        </div>
+
+        <div class="comments">
+
+          <div class="comment">
+            <strong>Игорь М.:</strong>
+            «Снова почти вся старая команда в сборе»
+          </div>
+
+          <div class="comment manager-clue"
+               data-clue="manager">
+            <strong>Сергей П.:</strong>
+            «Отличный запуск. Так держать!»
+          </div>
+
+          <div class="comment">
+            Сергей П. · коммерческий директор ООО «Альфа»
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hint">
+        Наведите или нажмите на цифру
+      </div>
+
+    </div>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ -->
+
+    <div class="analysis">
+
+      <div class="analysis-kicker">
+        Что дает зацепка
+      </div>
+
+      <div class="analysis-title" id="analysisTitle">
+        Дата перехода сотрудника
+      </div>
+
+      <div class="analysis-block">
+        <div class="analysis-label">
+          Что можно предположить
+        </div>
+
+        <div class="analysis-text" id="analysisHypothesis">
+          Сотрудник сменил работодателя примерно в тот же период,
+          когда у прежней компании начались финансовые проблемы.
+        </div>
+      </div>
+
+      <div class="analysis-block">
+        <div class="analysis-label">
+          Что проверить
+        </div>
+
+        <div class="analysis-text" id="analysisCheck">
+          Сопоставьте дату перехода с долгами, судебными спорами,
+          увольнениями и датой появления нового юрлица.
+        </div>
+      </div>
+
+      <div class="analysis-warning">
+        <strong>Важно.</strong>
+        <span id="analysisLimit">
+          Сам по себе переход сотрудника ничего не доказывает.
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+const clues = {
+
+  date: {
+    title: "Дата перехода сотрудника",
+    hypothesis:
+      "Сотрудник сменил работодателя примерно в тот же период, когда у прежней компании начались финансовые проблемы.",
+    check:
+      "Сопоставьте дату перехода с долгами, судебными спорами, увольнениями и датой появления нового юрлица.",
+    limit:
+      "Сам по себе переход сотрудника ничего не доказывает."
+  },
+
+  transition: {
+    title: "Функции сотрудника сохранились",
+    hypothesis:
+      "На новом месте сотрудник продолжает заниматься той же логистикой и теми же типами проектов.",
+    check:
+      "Сравните его обязанности, клиентов, проекты и круг контрагентов у старого и нового работодателя.",
+    limit:
+      "Одинаковая должность еще не означает, что бизнес перенесли."
+  },
+
+  location: {
+    title: "Сотрудник пишет о новой площадке",
+    hypothesis:
+      "Фраза может вывести на объект, где продолжилась деятельность после ухода бизнеса из компании-должника.",
+    check:
+      "Установите адрес площадки. Проверьте собственника, арендатора, вакансии по этому адресу, фотографии и компании, которые там работают.",
+    limit:
+      "Слово «новая» еще не означает, что площадка связана с активами должника."
+  },
+
+  team: {
+    title: "Команда осталась почти прежней",
+    hypothesis:
+      "Если одновременно перешло несколько сотрудников, вместе с новым юрлицом могло переместиться целое рабочее подразделение.",
+    check:
+      "Найдите резюме коллег. Сравните даты перехода, нового работодателя, должности и обязанности.",
+    limit:
+      "Массовый переход команды возможен и без вывода бизнеса."
+  },
+
+  equipment: {
+    title: "На фото видно оборудование",
+    hypothesis:
+      "Если на новой площадке используется техника должника, это может указать на фактическое перемещение активов.",
+    check:
+      "Сравните оборудование со старыми фотографиями производства. Ищите уникальные признаки, маркировку и серийные номера.",
+    limit:
+      "Типовое оборудование внешне похоже, поэтому одной фотографии недостаточно."
+  },
+
+  "photo-location": {
+    title: "Фото помогает опознать площадку",
+    hypothesis:
+      "Фон, вывески, расположение зданий и другие детали могут показать, где фактически сделан снимок.",
+    check:
+      "Сопоставьте изображение с картами, старыми фотографиями компании, объявлениями об аренде и открытыми снимками объекта.",
+    limit:
+      "Без независимого подтверждения место съемки остается предположением."
+  },
+
+  logistics: {
+    title: "Сохранилась прежняя логистика",
+    hypothesis:
+      "Если новая компания использует те же точки отгрузки и перевозчиков, это усиливает гипотезу о продолжении прежнего бизнеса.",
+    check:
+      "Проверьте перевозчиков, адреса отгрузки, коммерческие предложения, договоры доставки и упоминания логистических партнеров.",
+    limit:
+      "Одни и те же подрядчики могут обслуживать множество независимых компаний."
+  },
+
+  manager: {
+    title: "Прежний руководитель остается на связи",
+    hypothesis:
+      "Комментарий коммерческого директора старой компании может быть поводом проверить, сохранил ли он влияние на новый бизнес.",
+    check:
+      "Посмотрите его текущую должность, доверенности, контакты, участие в переговорах и публичной деятельности новой компании.",
+    limit:
+      "Комментарий или реакция в соцсети сами по себе не подтверждают управление."
+  }
+
+};
+
+function showClue(key, element) {
+  const clue = clues[key];
+  if (!clue) return;
+
+  document.getElementById("analysisTitle").textContent = clue.title;
+  document.getElementById("analysisHypothesis").textContent = clue.hypothesis;
+  document.getElementById("analysisCheck").textContent = clue.check;
+  document.getElementById("analysisLimit").textContent = clue.limit;
+
+  document
+    .querySelectorAll(".clue-dot, .text-clue, .manager-clue")
+    .forEach(el => el.classList.remove("active"));
+
+  if (element) {
+    element.classList.add("active");
+  }
+}
+
+document
+  .querySelectorAll("[data-clue]")
+  .forEach(el => {
+
+    el.addEventListener("mouseenter", () => {
+      showClue(el.dataset.clue, el);
+    });
+
+    el.addEventListener("click", () => {
+      showClue(el.dataset.clue, el);
+    });
+
+  });
+</script>
+
+</body>
+</html>
